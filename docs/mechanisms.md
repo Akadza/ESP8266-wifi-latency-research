@@ -15,3 +15,9 @@
 | SDK306 WPA2 association | M1/M2 present; M3/M4 absent in contemporary problematic test | **Observed in specific experiment** | Returned to SDK305 WPA2 bench; OPEN used only for diagnosis | Does not prove SDK306 unusable in all configurations |
 
 **Decision rule:** Do not create a new vendor-stack patch without a reproduced fault, proven ABI guard, demonstrable improvement under matched conditions, and no regression of motor/encoder local safety. The research phase ended with unresolved causal questions explicitly recorded.
+
+### Additional historical case-level observations
+
+The M71 R3 A1200 experiment returned 1,200/1,200 HTTP 200 without observed TX pool exhaustion. Request 465 involved eight observed SYN retries and an AP SYN-ACK 72.367 ms after the first observed frame; SDK Ethernet ingress followed the last observed retry by approximately 0.12 ms. Requests 743–746 exhibited excess Windows-to-first-observed-SYN intervals of approximately 182–309 ms with PM/Probe activity; air SYN-to-SYN-ACK intervals were approximately 2.8–2.9 ms. Request 784 had an over-air SYN-ACK after 2.309 ms, not observed in the Windows TCP capture until retransmission roughly one second later. The M71 linked path also revealed that hostap input and lwIP Ethernet input execute through separate asynchronous callbacks, motivating M72's bounded correlation and callback gate.
+
+M73 R1 A10000 returned 10,000/10,000 HTTP 200. Its six >100 ms requests were 6312–6315, 6693 and 8716. The last two were separately correlated to retransmissions after approximately 222 and 219 ms, respectively. Five observed wrap retry frames following SC fff0 had no matched SDK Ethernet delivery; authenticated radio coverage was imperfect. This motivated the guarded cyclic comparator. These observations describe recorded cases, not a reconstruction from the public timing rows alone.

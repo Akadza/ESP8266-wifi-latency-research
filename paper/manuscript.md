@@ -44,7 +44,7 @@ WPA2 decryption was checked through handshake material and CCMP authentication i
 
 Earlier experiments included P30, A600, A1200 and independent UDP echoes (64 or 1,072 bytes). Later A10000 runs used up to 10,000 sequential HTTP requests, a nominal inter-request pause, a confirmed association and a WAIT210 period intended to reduce initial scan interference. The WAIT210 start condition changed across script revisions and was subsequently based on association confirmation. We report the exact run label; any claim that it entirely removes scanning would be false.
 
-For the 22 archived M66–M79 HTTP series the analysis tool parses every `-http.txt` member, recognizes UTF-16 PowerShell BOMs, retains request/status/timing columns and calculates percentiles by linear interpolation of ordered samples at position `(n - 1) × p/100`. All performance results below refer to **curl total time** unless explicitly labeled `connect` or internal SDK interval. The study selected the available completed runs; it is not a randomized sample of ESP8266 operating conditions.
+For the 22 archived M66–M79 HTTP series the public analysis reads the normalized individual timing rows and calculates percentiles by linear interpolation of ordered samples at position `(n - 1) × p/100`. All performance results below refer to **curl total time** unless explicitly labeled `connect` or internal SDK interval. The study selected the available completed runs; it is not a randomized sample of ESP8266 operating conditions.
 
 ## 3. Chronology and methodology
 
@@ -90,13 +90,15 @@ M79 combined 27 linked hooks including hardware TX events and bounded histories.
 
 The multi-second request #756 was examined with SDK serial events, Windows TCP and authenticated WPA2 frames. A first HTTP response was observed on the radio (including a MAC retransmission and ACK frames addressed to the ESP), but was not observed as accepted TCP data in Windows. After a later TCP retransmission, the client acknowledged the response. This supports a receive-side/acknowledgment-path hypothesis but cannot isolate driver firmware from OS processing. The six Beacon-correlated long events showed delayed Beacon intervals above a nominal 102.4 ms and TCP transmission following the Beacon within milliseconds. The historical event ledger is reproduced in the [six-case table](../data/processed/m79-beacon-cases.csv); these intervals are not newly computed from raw packet captures in this release.
 
-![Beacon-linked waits](../figures/beacon-timing.svg) Direct CCA/NAV status and RF energy were not captured; an overloaded medium and a common hardware scheduling delay cannot be distinguished conclusively.
+![Beacon-linked waits](../figures/beacon-timing.svg)
+
+Direct CCA/NAV status and RF energy were not captured; an overloaded medium and a common hardware scheduling delay cannot be distinguished conclusively.
 
 ## 4. Quantitative findings
 
 ### 4.1 Complete archived M66–M79 subset
 
-The accompanying `data/processed/http-benchmarks.csv` includes **22 selected completed runs from the research handoff**: 11 runs with exactly 1,200 requests, one P30 gate, and 10 runs with 10,000 requests (counts should always be read from the CSV rather than inferred from the label). The total is 113,230 measured requests, all HTTP 200; **139** exceeded 100 ms and **526** exceeded 50 ms. These counts sum across firmware variants, unequal lengths, changing instrumentation, different association periods, and a full-capture configuration. They are **not a controlled pooled failure-rate estimate**.
+The accompanying `data/processed/http-benchmarks.csv` includes **22 selected completed runs in the public timing dataset**: 11 runs with exactly 1,200 requests, one P30 gate, and 10 runs with 10,000 requests (counts should always be read from the CSV rather than inferred from the label). The total is 113,230 measured requests, all HTTP 200; **139** exceeded 100 ms and **526** exceeded 50 ms. These counts sum across firmware variants, unequal lengths, changing instrumentation, different association periods, and a full-capture configuration. They are **not a controlled pooled failure-rate estimate**.
 
 The selected later 10,000-request runs include:
 
@@ -115,13 +117,13 @@ The selected later 10,000-request runs include:
 
 ![p99 latency across ten thousand request experiments](../figures/http-p99.svg)
 
-![Requests with HTTP total greater than 100 ms](../figures/http-outliers.svg)
-
-
-
-
+![Counts in mutually exclusive HTTP tail bands above 50 ms](../figures/http-outliers.svg)
 
 These later runs do not establish linear optimization progress: new hooks, memory use, host scan conditions, and outlier rarity differ. A single observed 2.3 s delay can dominate the maximum without changing p99 materially. A >100 ms request is a latency observation, not an HTTP failure.
+
+![M79 ordered request timings](../figures/m79-run-timeline.svg)
+
+*Figure 6. Ordered M79 request timings: block medians and p99 with every individual observation above 100 ms. The isolated maximum is not a sustained slowdown.*
 
 ### 4.2 Broader archive and negative results
 
@@ -171,13 +173,13 @@ For the later isolated one-client SoftAP workload, most requests completed withi
 
 ## 8. Data/code availability and ethics
 
-Aggregated timing data, a timing-only per-request archive, the extraction and figure-generation scripts and a sanitized snapshot of experimental source are provided. All 22 selected summaries were independently checked against the new timing-only archive. Raw WPA handshakes, session keys, enterprise identifiers, client MACs/IPs and unrelated over-the-air communications remain private. Underlying vendor SDK archives are not included. Firmware source has replaced embedded credentials with an explicit local placeholder, so the public snapshot is **not byte-identical** to the validated experiment build and cannot be flashed as-is. Rebuilds require independent binary fingerprint checks and local flash readback. See `docs/reproducibility.md` and `NOTICE.md`.
+Aggregated timing data, a timing-only per-request archive, the analysis and figure-generation scripts and a sanitized snapshot of experimental source are provided. All 22 selected summaries were independently checked against the new timing-only archive. Raw WPA handshakes, session keys, enterprise identifiers, client MACs/IPs and unrelated over-the-air communications remain private. Underlying vendor SDK archives are not included. Firmware source has replaced embedded credentials with an explicit local placeholder, so the public snapshot is **not byte-identical** to the validated experiment build and cannot be flashed as-is. Rebuilds require independent binary fingerprint checks and local flash readback. See [reproducibility](../docs/reproducibility.md), [hardware procedure](../docs/run-m79.md) and [NOTICE](../NOTICE.md).
 
 ## References and primary evidence
 
-1. Akadza, *LuchClock*, research branch `experiment/async-http`: [source](https://github.com/Akadza/LuchClock/tree/experiment/async-http).
-2. Akadza, *LuchClock network test snapshots*: [contemporaneous evidence ledger](https://github.com/Akadza/LuchClock/blob/experiment/async-http/docs/network-test-snapshots.md).
-3. Akadza, *LuchClock performance and PHY experiments*: [contemporaneous ledger](https://github.com/Akadza/LuchClock/blob/experiment/async-http/docs/09-performance.md).
+1. This study, [experimental chronology](../docs/chronology.md).
+2. This study, [mechanisms and evidence](../docs/mechanisms.md).
+3. This study, [PHY comparison](../docs/phy-rate-study.md).
 4. ESP8266 Arduino core 3.1.2 documentation: [project](https://arduino-esp8266.readthedocs.io/en/3.1.2/).
 5. Espressif Systems, *ESP8266 NONOS SDK*: [upstream repository](https://github.com/espressif/ESP8266_NONOS_SDK).
 6. IEEE 802.11 MAC and physical-layer specifications (consult the applicable licensed standard for normative definitions).

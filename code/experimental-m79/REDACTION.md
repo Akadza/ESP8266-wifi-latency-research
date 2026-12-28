@@ -1,9 +1,7 @@
-# Sanitized source snapshot
+# Sanitized final source
 
-Source: M79-WPA-R1-kit.zip, built for a pinned ESP8266 core 3.1.2 / NONOS 3.0.5 laboratory target. **74** UTF-8 source/tool/fixture files copied; vendor objects, binaries, archives, and older historical metadata intentionally excluded.
+This directory contains the final M79 R1 laboratory source and supporting tools for Arduino ESP8266 core 3.1.2 / NONOS SDK 3.0.5. Vendor objects, binaries, earlier standalone builds and private captures are excluded.
 
-The archived original sketch contained a laboratory SSID/password. Both are replaced with a nonoperational placeholder. Known source test network addresses, identifiers and MACs were replaced with example values. The public result **does not produce the archived firmware SHA**, is not prepared for blind flashing, and requires source/ABI gating and a fresh flash readback. Do not disable static checks to make it compile. Original test archives remain private.
+The experiment SSID/password and hardware identifiers are replaced with placeholders. The ordinary isolated SoftAP address 192.168.4.1 is retained because the test runner must reach the firmware's actual default endpoint. Use the private-copy configurator and [complete run guide](../../docs/run-m79.md). The public source is not bit-identical to the original experiment image.
 
-For the original exact compiler/link environment, consult `README-M79-R1.txt`, the local installed ESP8266 core and the pinned header/library hashes; historical snippets are documentation, not automatic permission to patch proprietary SDK code.
-
-Public snapshot verification: host suite exited 0; five Python patch tests passed. No ESP target compile or flashing performed.
+Host tests do not establish target compatibility. Do not disable pinned checks; require actual linked-image gates, flash readback and runtime verification.

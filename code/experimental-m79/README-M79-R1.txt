@@ -1,9 +1,8 @@
 M79 WPA R1: one combined diagnostic experiment, SDK305, 80MHz.
 No change to the tested HTTP service, channel 1, WPA2, fixed PHY/rate,
 M73 R2 cyclic16 fix, M62-M78 diagnostics, or WAIT210. Not a latency fix.
-Use dedicated bench only. Target compilation and board performance unverified.
-The M77 actual disassembly reference proves the original instructions/calls,
-not the linked M79 result. Export must pass all linked gates before flashing.
+Use dedicated bench only. The public sanitized copy has not been independently target-validated.
+Linked instructions and callsites must be checked for each new build. Export must pass all linked gates before flashing.
 
 M79 adds 12 linker wraps to the 15 existing (27 total).
 - wDev_Get_Next_TBTT: three cross-object calls in AP send/callback/attach,
@@ -65,32 +64,5 @@ or conclude RF root cause solely from missing journal events.
 Test same channel, same Windows adapter, normal background scan ON.
 No Debian migration in this experiment.
 
-INSTALL (PowerShell one line, save ZIP to Downloads):
-Expand-Archive -LiteralPath "$env:USERPROFILE\Downloads\M79-WPA-R1-kit.zip" -DestinationPath "$env:USERPROFILE\Downloads\M79-WPA-R1-kit" -Force
-Close Arduino IDE.
-powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\M79-WPA-R1-kit\Install-M68Wpa-Wraps.ps1"
-Only hash-matched M78 flags migrated, backed up; unknown flags rejected.
-Restart IDE, open M79-WPA-R1-kit/M68Wpa/M68Wpa.ino. Verify only.
-Generic ESP8266, SDK305, 80MHz, Flash4M DIO40, same lwIP variant (hb2f).
-powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\M79-WPA-R1-kit\Export-M68Wpa.ps1"
-Export verifies all old/new cross-object routes, linked IRAM/literals and
-SDK layout, builds separately patched ELF/BIN. No stock Arduino Upload.
-Send Desktop/M79-WPA-R1-analysis.zip and successful verbose Verify output.
-If all gates pass, close Serial Monitor, dedicated bench COM3 only:
-powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\M79-WPA-R1-kit\Flash-M79R1.ps1" -Port COM3 -TestBoard
-Expect FLASH MATCH, 0 differences, new runtime gates after reset.
-If gate fails, DON'T upload or test. Send failure.
 
-Ubuntu RF monitor (same original adapter, channel 1):
-sudo ip link set MONITOR_IFACE_REPLACE_ME down && sudo iw dev MONITOR_IFACE_REPLACE_ME set type monitor && sudo ip link set MONITOR_IFACE_REPLACE_ME up && sudo iw dev MONITOR_IFACE_REPLACE_ME set channel 1 HT20 && iw dev MONITOR_IFACE_REPLACE_ME info
-Full radio capture only with authorization for the lab channel, df -h /tmp first:
-sudo dumpcap -i MONITOR_IFACE_REPLACE_ME -s 0 -B 64 -a duration:3360 -a filesize:2000000 -w /tmp/M79-WPA-R1-WAIT210-A10000-radio.pcapng
-If authorization for full capture is unavailable use filtered capture:
-sudo dumpcap -i MONITOR_IFACE_REPLACE_ME -B 32 -a duration:3360 -a filesize:500000 -f 'wlan addr1 00:11:22:33:44:55 or wlan addr2 00:11:22:33:44:55 or wlan addr1 02:11:22:33:44:66 or wlan addr2 02:11:22:33:44:66' -w /tmp/M79-WPA-R1-WAIT210-A10000-radio.pcapng
-Windows administrator PowerShell:
-powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\M79-WPA-R1-kit\Run-M79R1.ps1" -Count 10000
-Follow RESET prompt, reconnect, Enter within 75 seconds. WAIT210 follows.
-Script captures COM3 and Windows PCAP automatically. No extra Wireshark needed.
-sudo gzip -c /tmp/M79-WPA-R1-WAIT210-A10000-radio.pcapng > "$HOME/Рабочий стол/M79-WPA-R1-WAIT210-A10000-radio.pcapng.gz"
-Send analysis ZIP, results ZIP, radio.gz. Keep partial data if any failure.
-For shorter A1200 use -Count 1200, radio duration 780 and A1200 filename.
+INSTALL AND RUN: see ../../docs/run-m79.md for the complete public procedure.

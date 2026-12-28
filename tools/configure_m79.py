@@ -27,7 +27,8 @@ def prepare(dst,ssid,password,client,bssid):
     if dst.exists() or dst==ROOT or ROOT in dst.parents:raise ValueError('Choose a new destination outside the repository.')
     if not re.fullmatch(r'[A-Za-z0-9_-]{1,32}',ssid) or ssid=='ESP8266-RESEARCH-PRIVATE':raise ValueError('Choose a new 1–32 character isolated SSID (letters, digits, underscore, hyphen).')
     if not re.fullmatch(r'[A-Za-z0-9_!@#%+=.-]{12,63}',password) or password=='REPLACE_WITH_PRIVATE_TEST_PASSWORD':raise ValueError('Use a new 12–63 character test-only password from the supported character set.')
-    client,bssid=mac(client),mac(bssid)
+    client=mac(client)
+    bssid=mac(bssid) if bssid else None
     if client==bssid:raise ValueError('Client and AP identifiers cannot be identical.')
     if not dst.parent.is_dir():raise ValueError('Destination parent must exist.')
     with tempfile.TemporaryDirectory(dir=dst.parent,prefix='m79-local-') as td:
@@ -40,19 +41,20 @@ def prepare(dst,ssid,password,client,bssid):
         for n in ('Install-M68Wpa-Wraps.ps1','Export-M68Wpa.ps1'):
             replace_exact(d/n,ORIG_SKETCH_HASH,new,1)
         run=d/'Run-M79R1.ps1'
-        replace_exact(run,b'ESP8266-RESEARCH-PRIVATE',ssid.encode(),3)
+        replace_exact(run,b'ESP8266-RESEARCH-PRIVATE',ssid.encode(),2)
         replace_exact(run,b'00:11:22:33:44:55',client.replace(':','-').encode(),1)
-        replace_exact(run,b'02:11:22:33:44:66',bssid.lower().encode(),2)
+        if bssid:
+            replace_exact(run,b"[string]$ApBssid='02:11:22:33:44:66'",b"[string]$ApBssid='"+bssid.lower().encode()+b"'",1)
         # Ensure all source hashes (including the reconfigured sketch) remain pinned.
         for n in ('Install-M68Wpa-Wraps.ps1','Export-M68Wpa.ps1'):
             for fn,h in re.findall(r"'([^']+\.(?:h|ino))'='([A-F0-9]{64})'",(d/n).read_text()):
                 if sha(d/'M68Wpa'/fn)!=h:raise ValueError('Original source hash mismatch: '+fn)
         # Documentation retains example capture identifiers; use your observed BSSID.
-        (d/'LOCAL-RESEARCH-BUILD.txt').write_text('Fresh local configuration; not bit-identical to archived M79. All SDK, linker, patch, runtime and flash verification gates remain mandatory. Supply -Adapter explicitly.\n')
+        (d/'LOCAL-RESEARCH-BUILD.txt').write_text('Fresh local configuration; not bit-identical to archived M79. All SDK, linker, patch, runtime and flash verification gates remain mandatory. Supply -Adapter and actual -ApBssid explicitly.\n')
         d.rename(dst)
     print('Local kit created:',dst)
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--destination',type=Path,required=True);ap.add_argument('--ssid',required=True);ap.add_argument('--client-mac',required=True);ap.add_argument('--ap-bssid',required=True);a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--destination',type=Path,required=True);ap.add_argument('--ssid',required=True);ap.add_argument('--client-mac',required=True);ap.add_argument('--ap-bssid',help='Optional known AP BSSID; otherwise supply -ApBssid to the runner after boot');a=ap.parse_args()
     p=getpass.getpass('New isolated bench WPA2 password: ')
     prepare(a.destination,a.ssid,p,a.client_mac,a.ap_bssid)
 if __name__=='__main__':main()

@@ -3,7 +3,7 @@
 ## Origin of the investigation
 LuchClock was developed as an embedded tower-clock controller with encoder observation and a web interface. On 30 November 2026, refreshing the web interface on firmware 1.20-dev coincided with an "Observation interrupted" state and loss of the inferred hour, while uptime continued and encoder readings remained unchanged. This was an application timing and state-observation problem, not initially a throughput benchmark. A synchronous HTTP handler was suspected of blocking the cooperative application loop. A stopped-observation gap of at least 500 ms was relevant to the original state logic. The research therefore sought bounded application service latency and a defensible explanation of network stalls.
 
-Asynchronous HTTP was investigated in the experiment/async-http branch. Yielding to Wi-Fi does not restart the application loop; asynchronous transport can avoid application-level waiting but does not by itself correct SDK resource ownership or radio scheduling. The subsequent UDP and minimal HTTP experiments isolated network behavior from clock mechanics. The original controller was not the target of later binary patches.
+Asynchronous HTTP was investigated during the initial controller development. Yielding to Wi-Fi does not restart the application loop; asynchronous transport can avoid application-level waiting but does not by itself correct SDK resource ownership or radio scheduling. The subsequent UDP and minimal HTTP experiments isolated network behavior from clock mechanics. The original controller was not the target of later binary patches.
 
 ## Negative results and revised hypotheses
 

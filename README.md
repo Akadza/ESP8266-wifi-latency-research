@@ -37,6 +37,8 @@ The bulk of later HTTP requests finished within tens of milliseconds. Added diag
 
 ![Beacon-related delays](figures/beacon-timing.svg)
 
+![Final M79 ordered latency timeline](figures/m79-run-timeline.svg)
+
 ## Read the study
 
 | Resource | Purpose |
@@ -48,7 +50,8 @@ The bulk of later HTTP requests finished within tens of milliseconds. Added diag
 | [PHY study](docs/phy-rate-study.md) | Rate and TX power comparison |
 | [Interpretation](docs/interpretation.md) | Recommendations and residual latency |
 | [Evidence provenance](docs/evidence.md) | Measured vs historical vs unresolved |
-| [Reproduction protocol](docs/reproducibility.md) | Numerical and hardware replication |
+| [Reproduction protocol](docs/reproducibility.md) | Numerical replication and evidence boundaries |
+| [Run M79 step by step](docs/run-m79.md) | Download, configure, Verify, patch, flash, capture and test |
 | [Data dictionary](data/README.md) | Archive, summary and units |
 | [Experimental M79 source](code/README.md) | Sanitized full source, build scripts, host fixtures |
 
@@ -63,10 +66,9 @@ python -m pip install -r requirements-analysis.txt
 python tools/rebuild_results.py
 ```
 
-This rebuilds the full 58-log summary and five SVG figures, and checks all 22 selected aggregate rows against the public per-request data. The PHY figure uses independently checked interval counts; the beacon figure uses a separately identified historical case table; the HTTP figures use complete empirical samples. Use `bash code/experimental-m79/tests/run.sh` and `python code/experimental-m79/tests/test_patch.py` for host checks. Hardware replication requires a clean isolated ESP8266 bench, [fresh private configuration](code/README.md#prepare-a-fresh-local-research-kit) and the [pinned build and verification procedure](docs/reproducibility.md).
+This rebuilds the full 58-log summary and six SVG figures, and checks all 22 selected aggregate rows against the public per-request data. The PHY figure uses independently checked interval counts; the beacon figure uses a separately identified historical case table; the HTTP figures use complete empirical samples. Use `bash code/experimental-m79/tests/run.sh` and `python -B code/experimental-m79/tests/test_patch.py` for host checks. Hardware replication requires a clean isolated ESP8266 bench, [fresh private configuration](code/README.md#prepare-a-fresh-local-research-kit) and the [pinned build and verification procedure](docs/run-m79.md).
 
 ## Publication status
 
 No proprietary SDK archive, prepatched image or private radio capture is distributed. The sanitized source is a scientific artifact, **not an immediately flashable kit**; fresh local configuration and source/linked-image guards must be verified. No license grant or DOI has been assigned. See [NOTICE](NOTICE.md), [citation metadata](CITATION.cff) and [evidence gaps](docs/missing-evidence.md).
 
-Historical source: [LuchClock research branch](https://github.com/Akadza/LuchClock/tree/experiment/async-http).

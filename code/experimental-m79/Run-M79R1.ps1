@@ -1,4 +1,4 @@
-param([string]$Port='COM3',[string]$Adapter='REPLACE_WITH_WIFI_ADAPTER_NAME',[ValidateSet(1200,10000)][int]$Count=10000)
+param([string]$Port='COM3',[string]$Adapter='REPLACE_WITH_WIFI_ADAPTER_NAME',[ValidateSet(1200,10000)][int]$Count=10000,[string]$ApBssid='02:11:22:33:44:66')
 $ErrorActionPreference='Stop'
 $prepared=Join-Path $PSScriptRoot 'prepared-M79-R1'
 $receipt=Join-Path $prepared 'flash-verified.json'
@@ -12,14 +12,19 @@ $prefix=Join-Path $env:USERPROFILE ('Desktop\M79-WPA-R1-WAIT210-A'+$Count)
 $serial="$prefix-serial.txt"; $http="$prefix-http.txt"; $pcap="$prefix-windows.pcapng"; $zip="$prefix-results.zip"
 foreach($f in @($serial,$http,$pcap,$zip)){if(Test-Path -LiteralPath $f){throw "Existing output: $f. Move it before a repeat."}}
 $a=Get-NetAdapter -Name $Adapter -ErrorAction Stop
-if($a.MacAddress -ne '00:11:22:33:44:55'){throw "Unexpected STA MAC: $($a.MacAddress). Use the original test adapter."}
+if(($a.MacAddress -replace '[:-]','') -ne ('00:11:22:33:44:55' -replace '[:-]','')){throw "Unexpected STA MAC: $($a.MacAddress). Use the adapter selected during local configuration."}
 if([IO.Ports.SerialPort]::GetPortNames() -notcontains $Port){throw "Missing $Port"}
 $dump=Join-Path $env:ProgramFiles 'Wireshark\dumpcap.exe'
-if(-not (Test-Path -LiteralPath $dump)){throw "Missing $dump. Start the three captures manually using README-M79-R1.txt."}
+if(-not (Test-Path -LiteralPath $dump)){throw "Missing $dump. Install Wireshark with Npcap and retry."}
 $npf='\Device\NPF_'+([Guid]$a.InterfaceGuid).ToString('B')
 $interfaces=(& $dump -D 2>&1 | Out-String)
 if($interfaces -notmatch [regex]::Escape($npf)){throw "Wireshark interface not found: $npf"}
-$filter='host 192.0.2.1 or arp or igmp or icmp6 or (udp and (port 67 or port 68 or multicast or broadcast))'
+$filter='host 192.168.4.1 or arp or igmp or icmp6 or (udp and (port 67 or port 68 or multicast or broadcast))'
+if($ApBssid -notmatch '^(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$' -or $ApBssid -eq '02:11:22:33:44:66'){throw 'Supply the actual AP BSSID from the new firmware boot log with -ApBssid.'}
+function Test-LabAssociation {
+    $wlan=(& netsh wlan show interfaces | Out-String)
+    return ((Get-NetAdapter -Name $Adapter).Status -eq 'Up' -and $wlan -match [regex]::Escape('ESP8266-RESEARCH-PRIVATE') -and $wlan -match [regex]::Escape($ApBssid))
+}
 $timer=[Diagnostics.Stopwatch]::StartNew()
 $cap=$null; $job=$null; $completed=0; $valid=$false
 try {
@@ -50,8 +55,7 @@ try {
     Write-Host 'RESET ESP once NOW; reconnect to ESP8266-RESEARCH-PRIVATE. Keep normal scanning ON. Press ENTER only after connection is UP.'
     [void](Read-Host 'Confirm reset and connected Wi-Fi')
     if($timer.Elapsed.TotalSeconds -gt 75){throw 'Reset/association confirmation took >75s. Restart with fresh output names.'}
-    $wlan=(& netsh wlan show interfaces | Out-String)
-    if((Get-NetAdapter -Name $Adapter).Status -ne 'Up' -or $wlan -notmatch 'ESP8266-RESEARCH-PRIVATE' -or $wlan -notmatch '02:11:22:33:44:66'){throw 'Expected isolated AP not connected; no HTTP load.'}
+    if(-not (Test-LabAssociation)){throw 'Expected isolated AP not connected; no HTTP load.'}
     & {
         "ASSOCIATION_CONFIRMED $([DateTimeOffset]::Now.ToString('o'))"
         "WAIT_START $([DateTimeOffset]::Now.ToString('o'))"
@@ -71,13 +75,14 @@ try {
         if($boot -notmatch '\[M72GATE\].*ok=1'){throw 'Missing M72 callback gate.'}
         if($boot -match 'M73R2GATE\] fail=|M72FAIL|stop test'){throw 'Firmware gate or callback failure. No HTTP load.'}
         if((Get-NetAdapter -Name $Adapter).Status -ne 'Up'){throw 'Test adapter is not Up.'}
-        $wlan=(& netsh wlan show interfaces | Out-String)
-        if($wlan -notmatch 'ESP8266-RESEARCH-PRIVATE' -or $wlan -notmatch '02:11:22:33:44:66'){throw 'Expected isolated test AP not connected; no HTTP load.'}
+        if(-not (Test-LabAssociation)){throw 'Expected isolated test AP not connected; no HTTP load.'}
+        $routes=@(Get-NetIPAddress -InterfaceIndex $a.ifIndex -AddressFamily IPv4 -ErrorAction Stop | Where-Object { $_.IPAddress -like '192.168.4.*' -and $_.IPAddress -ne '192.168.4.1' })
+        if($routes.Count -eq 0){throw 'Expected a DHCP/static client IPv4 address in 192.168.4.0/24 on the selected adapter.'}
         "HTTP_START $([DateTimeOffset]::Now.ToString('o'))"
         for($n=1;$n -le $Count;$n++){
             if($timer.Elapsed.TotalSeconds -ge ($captureSeconds-30)){Write-Host 'Hard deadline reached; no further requests.';break}
             if($cap.HasExited -or $job.State -in @('Failed','Completed','Stopped')){throw 'Capture stopped mid-test.'}
-            $line=curl.exe --noproxy '*' -s -o NUL --connect-timeout 5 --max-time 10 -w "$n %{http_code} %{time_connect} %{time_starttransfer} %{time_total}`n" http://192.0.2.1/
+            $line=curl.exe --noproxy '*' -s -o NUL --connect-timeout 5 --max-time 10 -w "$n %{http_code} %{time_connect} %{time_starttransfer} %{time_total}`n" http://192.168.4.1/
             Write-Output $line
             $script:completed=$n
             Start-Sleep -Milliseconds 200

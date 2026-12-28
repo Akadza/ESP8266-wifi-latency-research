@@ -1,5 +1,12 @@
 # Research artifact changelog
 
+## 0.3 — 2026-12-28
+
+- Redesigned six reproducible figures, including an ordered final M79 latency timeline and normalized PHY event comparison.
+- Added a public end-to-end M79 laboratory replication guide and corrected the runner's SoftAP endpoint and association checks.
+- Removed dependencies on unavailable private archives from reader-facing reproduction instructions; separated public numerical evidence from historical packet-level findings.
+- Retained only the final firmware and its required source, setup and test tools.
+
 ## 0.2 — 2026-12-28
 
 - Expanded scientific manuscript, motivation, negative results, chronology and interpretive limitations.

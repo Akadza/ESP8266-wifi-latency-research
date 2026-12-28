@@ -43,4 +43,4 @@ The following records are based on the contemporary project journal rather than 
 | 53 | 1,200/1,200 UDP RTT; maximum 1,253.030 ms | Rare host RTT delay remains without HTTP |
 | 54 | A1200 raw log: 1,198/1,200 HTTP 200 | Early performance and incomplete requests retained in public timing archive |
 
-Original ledger: [performance experiments](https://github.com/Akadza/LuchClock/blob/experiment/async-http/docs/09-performance.md) and [network test snapshots](https://github.com/Akadza/LuchClock/blob/experiment/async-http/docs/network-test-snapshots.md). These are not a complete reconstruction of each numbered test: gaps are deliberate rather than inferred.
+This is not a complete reconstruction of every numbered test. Gaps are retained rather than inferred. See [the evidence boundary](evidence.md) for what can be independently verified.
