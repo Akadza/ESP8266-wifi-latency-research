@@ -5,6 +5,11 @@ Technical preprint, December 2026. Research account: Akadza. Not peer reviewed.
 ## Abstract
 Intermittent latency in an ESP8266 embedded controller was investigated using UDP delivery measurements, HTTP timing, SDK instrumentation, linked-image inspection and synchronized 802.11 and host captures. Three embedded-side mechanisms were identified and mitigated: transmit descriptor retention, incorrect cyclic sequence-control comparison and blocking diagnostic output. Residual delays were associated with client behavior, MAC retries and hardware scheduling. In the final M79 run, all 10,000 HTTP requests returned status 200; median latency was 23.268 ms, p99 was 38.444 ms, and nine requests exceeded 100 ms. The maximum was 2297.084 ms. The investigation does not establish a universal latency bound.
 
+## Introduction and motivation
+The investigation originated in a tower-clock controller, not a synthetic throughput benchmark. On 30 November 2026, refreshing the web interface coincided with an interrupted encoder-observation state and loss of inferred hour without reboot or changed encoder readings. The initial hypothesis concerned synchronous HTTP blocking a cooperative application loop. Asynchronous transport was investigated, followed by isolated network experiments to distinguish application scheduling, SDK resource retention and radio behavior. The objective evolved from preserving controller timing to identifying and mitigating distinct network latency mechanisms.
+
+See [motivation, negative results and notation](../docs/motivation-and-notation.md) for the intervention ledger and definitions.
+
 ## Research questions
 1. Which PHY settings improve delivery in the tested environment?
 2. Which delays originate inside the embedded network stack?
