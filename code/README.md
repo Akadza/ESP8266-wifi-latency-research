@@ -16,6 +16,10 @@ The complete sanitized research source for the final ESP8266 SDK305 experiment i
 | [configure_m79.py](../tools/configure_m79.py) | Generate a private, locally configured copy while retaining mandatory guards |
 | [m79-public.sha256](m79-public.sha256) | Byte manifest of the public M79 directory |
 
+## What actually changes at the SDK level
+
+See [the low-level change walkthrough](../docs/low-level-changes.md): M69 forwarding guard, M73 R2 exact machine-instruction replacement, M75 R2 nonblocking reporting, and diagnostic-only hooks. The project includes the checked patch and instruction fingerprints, not a complete proprietary SDK decompilation.
+
 ## Prepare a fresh local research kit
 
 Follow **[the complete step-by-step M79 guide](../docs/run-m79.md)**. The guide covers download, configuration, Arduino board settings, Verify, export/patch, guarded flash readback, runtime gates, captures, A1200/A10000 commands and cleanup.
