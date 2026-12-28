@@ -1,6 +1,6 @@
 # Remaining evidence gaps
 
-The complete desktop archive has been received and the 58 standalone HTTP timing logs are now processed. The public dataset is sufficient to independently recompute the HTTP statistical tables and distributions. Receiver totals for tests 50–52 were checked against raw summaries; MAC counters remain ledger-derived until serial intervals are independently recounted.
+The complete desktop archive has been received and the 58 standalone HTTP timing logs are now processed. The public dataset is sufficient to independently recompute the HTTP statistical tables and distributions. Receiver totals and MAC counters for all 14 selected tests 50–52 were independently recomputed from 6,000 original interval records and receiver sequence indices. All matched the ledger.
 
 Remaining scientific limitations:
 

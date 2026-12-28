@@ -567,7 +567,7 @@ L 841.135678 42.48
      </g>
     </g>
     <g id="text_44">
-     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #253449" x="675.025457" y="473.956562" transform="rotate(-0 675.025457 473.956562)">ACK timeout events (ledger counts)</text>
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #253449" x="675.025457" y="473.956562" transform="rotate(-0 675.025457 473.956562)">ACK timeout events (interval sums)</text>
     </g>
    </g>
    <g id="matplotlib.axis_4">

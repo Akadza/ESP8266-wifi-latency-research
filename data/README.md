@@ -15,7 +15,7 @@ Source: **22** archived completed M66–M79 `*-results.zip` HTTP log members, de
 
 ### `processed/phy-udp-tests.csv`
 
-Source: experiment 50–52 comparative table in the LuchClock **contemporaneous** performance journal, not independently recomputed from source per-datagram logs in this release. Values are `udp_received`/`udp_sent` and non-packet-specific MAC event counters within each test interval. The 52e full trial was on a different channel/monitor; see `docs/phy-rate-study.md`.
+Source: experiment 50–52 comparative table in the LuchClock contemporaneous performance journal, independently verified against original serial and receiver observations in revision 0.2. Values are `udp_received`/`udp_sent` and non-packet-specific MAC event counters within each test interval. The 52e full trial was on a different channel/monitor; see `docs/phy-rate-study.md`.
 
 ### `processed/http-measurements.csv.gz` and `processed/all-http-runs.csv`
 
@@ -24,3 +24,7 @@ The public timing-only archive has 58 logs, 126,415 measurements and 126,412 HTT
 ### `processed/m79-beacon-cases.csv`
 
 Six previously correlated beacon/TCP wait cases from the event ledger. The two target intervals use the ESP cycle-counter clock; the two radio intervals use the monitor clock. The table is not a claim that the clocks are identical, or that a beacon caused the wait. Raw capture not distributed.
+
+### `processed/phy-events.csv`
+
+6,000 normalized request intervals from 14 selected tests 50–52. Each row has an ordinal index within the run, observed UDP delivery indicator, TX start/success, ACK/CTS timeouts, RTS and error counters. These interval counts can include unrelated management traffic. They are not per-frame attempt probabilities. All delivery and four principal MAC totals match the historical table exactly. Source extraction is implemented in `tools/export_phy_events.py` and uses only the locally authorized desktop ZIP. No raw receiver timestamps or radio identities are published.

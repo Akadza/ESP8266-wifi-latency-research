@@ -23,7 +23,7 @@ Tests 50–52 (December 2026) were **STA-mode** UDP echo tests. They used one da
 | 52d | 11g fixed **24 Mb/s** | 10 | 274/300 | 1451 | 275 | 1176 | 223 |
 | 52e extended | 11g fixed 6 Mb/s | 10 | 1200/1200 | 1954 | 1203 | 751 | 283 |
 
-The results are reproduced verbatim from the project's contemporary `docs/09-performance.md` experiment 50–52 comparison, with the comments below. The desktop archive now contains original serial/receiver logs. Receiver SUMMARY counts were checked; MAC interval counts are marked contemporaneous-ledger-derived pending independent recount, unlike the independently parsed HTTP summary.
+The results are reproduced verbatim from the project's contemporary `docs/09-performance.md` experiment 50–52 comparison, with the comments below. The desktop archive now contains original serial/receiver logs. Receiver SUMMARY counts, unique received sequence indices and all four MAC interval counts were independently recomputed in revision 0.2. All 14 rows matched exactly. The public phy-events.csv preserves 6,000 per-interval records; PHY/power labels are from the contemporaneous configuration ledger.
 
 ## Experiment corrections preserved
 

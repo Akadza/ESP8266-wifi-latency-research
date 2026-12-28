@@ -63,8 +63,19 @@ for k,c in zip(selected,['#087e83','#4973ad','#b17d2b','#a02f55']):
 axs[0].set(xlim=(10,55),ylim=(0,100),xlabel='HTTP total (ms)',ylabel='Empirical cumulative probability (%)',title='A  |  Bulk timing')
 axs[1].set(xscale='log',yscale='log',xlim=(20,3000),ylim=(.008,100),xlabel='HTTP total (ms)',ylabel='Fraction exceeding duration (%)',title='B  |  Rare latency tail')
 for ax in axs:grid(ax);ax.axvline(50,color='#8998a8',ls='--',lw=.8);ax.axvline(100,color='#8998a8',ls=':',lw=.8)
-axs[0].legend(loc='lower right',frameon=False);fig.suptitle('Empirical distributions from 40,000 original request timings',fontsize=16,fontweight='bold',x=.05,ha='left');fig.subplots_adjust(wspace=.35,top=.83);save(fig,'latency-distributions')
-phy=list(csv.DictReader((P/'phy-udp-tests.csv').open()));y=np.arange(len(phy));loss=[int(r['expected'])-int(r['received']) for r in phy]
+axs[0].legend(loc='lower right',frameon=False);axs[1].text(.02,.02,'Open marker: maximum; survival is zero at and beyond it.',transform=axs[1].transAxes,fontsize=7.5,color='#596a7a')
+fig.suptitle('Empirical distributions from 40,000 original request timings',fontsize=16,fontweight='bold',x=.05,ha='left');fig.subplots_adjust(wspace=.35,top=.83);save(fig,'latency-distributions')
+phy=list(csv.DictReader((P/'phy-udp-tests.csv').open()))
+events=collections.defaultdict(list)
+for row in csv.DictReader((P/'phy-events.csv').open()):events[row['run']].append(row)
+for r in phy:
+    e=events[r['run']]
+    assert len(e)==int(r['expected']) and sum(int(x['udp_observed']) for x in e)==int(r['received'])
+    assert sorted(int(x['index']) for x in e)==list(range(1,len(e)+1))
+    for k in ('mac_start','mac_success','ack_timeout','cts_timeout'):
+        assert sum(int(x[k]) for x in e)==int(r[k]),(r['run'],k)
+print('Verified all 14 PHY summaries against 6,000 public interval records.')
+y=np.arange(len(phy));loss=[int(r['expected'])-int(r['received']) for r in phy]
 fig,axs=plt.subplots(1,2,figsize=(12,7),sharey=True,gridspec_kw={'width_ratios':[1,1.3]})
 labels=[f"{r['run']} · {r['phy']} {r['rate_mbps']} · {r['power_dbm']} dBm" for r in phy]
 for ax in axs:grid(ax,'x');ax.invert_yaxis() if ax is axs[0] else None
@@ -72,7 +83,7 @@ colors=['#087e83' if r['run']=='52b' else '#d18445' if r['run']=='52d' else '#73
 axs[0].barh(y,[100*l/int(r['expected']) for l,r in zip(loss,phy)],color=colors,height=.58)
 for j,r in enumerate(phy):axs[0].text(100*loss[j]/int(r['expected'])+.15,j,f"{r['received']}/{r['expected']}",va='center',fontsize=8)
 axs[0].set_yticks(y,labels);axs[0].set_xlim(0,11);axs[0].set_xlabel('UDP reply loss (%)');axs[0].set_title('A  |  Delivery')
-axs[1].barh(y,[int(r['ack_timeout']) for r in phy],color=colors,height=.58);axs[1].set_xlabel('ACK timeout events (ledger counts)');axs[1].set_title('B  |  MAC activity (not a loss rate)')
+axs[1].barh(y,[int(r['ack_timeout']) for r in phy],color=colors,height=.58);axs[1].set_xlabel('ACK timeout events (interval sums)');axs[1].set_title('B  |  MAC activity (not a loss rate)')
 fig.suptitle('PHY, fixed-rate and power experiments 50–52',fontsize=16,fontweight='bold');fig.subplots_adjust(wspace=.15,top=.91);save(fig,'phy-delivery')
 cases=list(csv.DictReader((P/'m79-beacon-cases.csv').open()))
 fig,axs=plt.subplots(1,2,figsize=(11,4.8),sharey=True)

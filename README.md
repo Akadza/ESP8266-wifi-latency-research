@@ -11,6 +11,7 @@ This study began with an embedded tower-clock controller: ordinary web activity 
 | Public timing-only archive | 58 logs / 126,415 requests |
 | HTTP 200 in full timing-only archive | 126,412 (includes early failed trials) |
 | Selected M66–M79 cohort | 113,230 / 113,230 HTTP 200 |
+| PHY interval archive | 6,000 intervals; 5,968 UDP replies |
 | Final M79 A10000 | 10,000 / 10,000 HTTP 200 |
 | M79 median / p99 | 23.268 / 38.444 ms |
 | M79 total >50 / >100 ms | 30 / 9 |
@@ -62,7 +63,7 @@ python -m pip install -r requirements-analysis.txt
 python tools/rebuild_results.py
 ```
 
-This rebuilds the full 58-log summary and five SVG figures, and checks all 22 selected aggregate rows against the public per-request data. The PHY and beacon figures use separately identified historical case/counter tables; the HTTP figures use complete empirical samples. Use `bash code/experimental-m79/tests/run.sh` and `python code/experimental-m79/tests/test_patch.py` for host checks. Hardware replication requires a clean isolated ESP8266 bench and the [pinned build and verification procedure](docs/reproducibility.md).
+This rebuilds the full 58-log summary and five SVG figures, and checks all 22 selected aggregate rows against the public per-request data. The PHY figure uses independently checked interval counts; the beacon figure uses a separately identified historical case table; the HTTP figures use complete empirical samples. Use `bash code/experimental-m79/tests/run.sh` and `python code/experimental-m79/tests/test_patch.py` for host checks. Hardware replication requires a clean isolated ESP8266 bench and the [pinned build and verification procedure](docs/reproducibility.md).
 
 ## Publication status
 
