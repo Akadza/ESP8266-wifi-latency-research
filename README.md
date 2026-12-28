@@ -53,3 +53,14 @@ For hardware replication, use Arduino ESP8266 core 3.1.2 and SDK305 on an isolat
 No private WPA credentials, raw enterprise captures or proprietary SDK binaries are distributed. See [NOTICE](NOTICE.md) and [CITATION.cff](CITATION.cff). No open-source license or DOI has been assigned.
 
 Historical source: [LuchClock research branch](https://github.com/Akadza/LuchClock/tree/experiment/async-http).
+
+## Extended results and interpretation
+
+- [Complete 22-run dataset (113,230 requests)](data/processed/http-benchmarks.csv)
+- [Experimental chronology](docs/chronology.md)
+- [Detailed interpretation and recommended configurations](docs/interpretation.md)
+- [Cyclic sequence helper and host test](code/README.md)
+
+![Beacon timing](figures/beacon-timing.svg)
+
+The figure contrasts millisecond-scale waiting with microsecond-scale separation after beacon completion. It is an association, not proof of a beacon-caused stall.
