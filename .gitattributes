@@ -1,0 +1,3 @@
+# The archival firmware and scripts retain byte identity required by hash gates.
+code/experimental-m79/** -text
+*.csv.gz binary

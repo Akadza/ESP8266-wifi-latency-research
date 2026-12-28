@@ -18,3 +18,13 @@ python code/experimental-m79/tests/test_patch.py
 ```
 
 The redacted snapshot passed the host fixture suite in normal and UBSan configurations and all five Python patch tests. The original Windows guards pin private source hashes; fresh local configuration changes the source identity. The public source is intentionally archival: do not disable assertions, bypass source checks or upload with the stock IDE button. Target compilation and flashing are not certified by host tests.
+
+## Prepare a fresh local research kit
+
+The public tree is immutable and deliberately redacted. A separate configurator verifies every archived file against [the public byte manifest](m79-public.sha256), writes a new copy outside the repository, sets the isolated SSID and password, updates only the configured sketch's pinned SHA-256 in the original installer/export tools, and configures the runner's station and AP identifiers. All SDK library checks, callsite/layout guards, patch verification and flash readback remain unchanged.
+
+```powershell
+python tools/configure_m79.py --destination "$env:USERPROFILE\Downloads\M79-local" --ssid ESP8266-LAB-01 --client-mac 02:00:00:00:00:01 --ap-bssid 02:00:00:00:00:02
+```
+
+Replace the example MAC addresses with your isolated client and actual AP BSSID; password is prompted privately. This is a new local research build, not a byte-identical recreation. The original source itself is unchanged; do not commit the generated copy. Verify using precisely the pinned core/SDK, then offline export. Use the runner's `-Adapter` parameter explicitly. If a target check fails, stop. The configurator passed a temporary-directory smoke test; the resulting target firmware has not been compiled or run for this publication.

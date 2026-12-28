@@ -8,3 +8,4 @@
 - Regenerate five publication plots from public data with pinned analysis dependencies.
 - Published sanitized M79 source, 27-wrap linker config, host fixtures and historical patch/verification workflow. Host suite and five Python tests passed; no target validation of redacted snapshot.
 - Raw radio and enterprise data, vendor binaries and Wi-Fi credentials remain private.
+- Restored the byte-exact unmodified M66TraceCore header, added an archival byte manifest and a private local-copy configurator that preserves all SDK/linked-image gates. Configuration smoke test passed; target compilation is outstanding.

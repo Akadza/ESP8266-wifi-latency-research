@@ -145,3 +145,4 @@ struct Journal {
 static_assert(sizeof(Meta)<=52,"M66 metadata budget");
 static_assert(sizeof(Journal)<=1800,"M66 static journal budget");
 } // namespace M66
+

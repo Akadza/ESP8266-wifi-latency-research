@@ -63,7 +63,7 @@ python -m pip install -r requirements-analysis.txt
 python tools/rebuild_results.py
 ```
 
-This rebuilds the full 58-log summary and five SVG figures, and checks all 22 selected aggregate rows against the public per-request data. The PHY figure uses independently checked interval counts; the beacon figure uses a separately identified historical case table; the HTTP figures use complete empirical samples. Use `bash code/experimental-m79/tests/run.sh` and `python code/experimental-m79/tests/test_patch.py` for host checks. Hardware replication requires a clean isolated ESP8266 bench and the [pinned build and verification procedure](docs/reproducibility.md).
+This rebuilds the full 58-log summary and five SVG figures, and checks all 22 selected aggregate rows against the public per-request data. The PHY figure uses independently checked interval counts; the beacon figure uses a separately identified historical case table; the HTTP figures use complete empirical samples. Use `bash code/experimental-m79/tests/run.sh` and `python code/experimental-m79/tests/test_patch.py` for host checks. Hardware replication requires a clean isolated ESP8266 bench, [fresh private configuration](code/README.md#prepare-a-fresh-local-research-kit) and the [pinned build and verification procedure](docs/reproducibility.md).
 
 ## Publication status
 
