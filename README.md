@@ -64,3 +64,11 @@ Historical source: [LuchClock research branch](https://github.com/Akadza/LuchClo
 ![Beacon timing](figures/beacon-timing.svg)
 
 The figure contrasts millisecond-scale waiting with microsecond-scale separation after beacon completion. It is an association, not proof of a beacon-caused stall.
+
+## Motivation and empirical distributions
+
+[Original engineering problem, negative results and notation](docs/motivation-and-notation.md)
+
+![Empirical latency distributions](figures/latency-distributions.svg)
+
+The [threshold counts](data/processed/latency-exceedance.csv) are recomputed from 40,000 original measurements. M79 has a higher median than M72 R2 but fewer observations above 50 ms (30 versus 36); its rare extreme remains. Lines connect sampled empirical thresholds, not fitted distributions. Instrumentation and conditions differ, so no causal performance ranking follows.
