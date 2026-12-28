@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Please cite the exact repository revision used."
+title: "An Experimental Investigation of Wi-Fi and TCP/IP Latency in ESP8266"
+authors:
+  - name: Akadza
+repository-code: "https://github.com/Akadza/ESP8266-wifi-latency-research"
+type: software
