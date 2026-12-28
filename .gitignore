@@ -1,0 +1,23 @@
+# Private evidence and credentials must never be committed
+*.pcap
+*.pcapng
+*.pcap.gz
+*.pcapng.gz
+*.elf
+*.bin
+*.map
+*.a
+*.o
+*-results.zip
+*-analysis.zip
+*-radio.zip
+*.key
+*.pem
+secrets.h
+secrets.*.h
+config.local.h
+private/
+raw/
+archives/
+__pycache__/
+.DS_Store

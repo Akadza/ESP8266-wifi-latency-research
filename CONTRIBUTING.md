@@ -1,0 +1,3 @@
+# Contribution guidelines
+
+Open an issue for a corrected fact, an independently verified reproduction, or a more precise interpretation of an SDK register. Include the exact ESP8266 core version, SDK library hashes, Wi-Fi mode, payload, workload, capture topology, number of trials, and known observer biases. Prefer a small synthetic trace over an internal WLAN capture. Never submit passwords, WPA session keys, proprietary SDK binaries or traffic from other users. Mechanism claims should distinguish direct measurement from inference, and include a falsifiable alternative explanation. Safety-related modifications require separate review and hardware safeguards.

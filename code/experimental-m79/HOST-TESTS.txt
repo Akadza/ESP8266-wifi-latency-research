@@ -1,0 +1,22 @@
+PASS POOL62 bounded list, reserved SYN budget, progress, distinct failure observations and complete recovery
+PASS POOL62 bounded list, reserved SYN budget, progress, distinct failure observations and complete recovery
+TX60 host fixture PASS: forwarding, success, 4 failure stages, missing/invalid caller, masked calls, nested scope, backpressure, write failure, overflow, wrap and reporting
+TX60 host fixture PASS: forwarding, success, 4 failure stages, missing/invalid caller, masked calls, nested scope, backpressure, write failure, overflow, wrap and reporting
+POOL61 wrapper PASS: ABI fixture, global alloc, matched SYN failure, frozen 10-line record, backpressure, recycle return, masked coverage gap, write error
+POOL61 wrapper PASS: ABI fixture, global alloc, matched SYN failure, frozen 10-line record, backpressure, recycle return, masked coverage gap, write error
+PASS M62 ingress/glue/alloc/output/PP/recycle chain, match, masked bypass and drain
+PASS M62 ingress/glue/alloc/output/PP/recycle chain, match, masked bypass and drain
+literal62: passed both linked layouts and rejection cases
+literal62: passed both linked layouts and rejection cases
+PASS full intervals, micros rollover, per-slot max, independent first suspects despite exhausted queue
+PASS full intervals, micros rollover, per-slot max, independent first suspects despite exhausted queue
+PASS M63 linked caller fingerprint, IPv4/IPv6 clone guards and independent source MAC, forwarding and no writes, masked bypass and report
+PASS M63 linked caller fingerprint, IPv4/IPv6 clone guards and independent source MAC, forwarding and no writes, masked bypass and report
+PASS M65 active-ring bounds, stable snapshots, generation, long-hold records, overflow and metadata
+PASS M65 active-ring bounds, stable snapshots, generation, long-hold records, overflow and metadata
+PASS M65 active wrappers, sample/age, generation, masked bypass, ABI return, backpressure and write error
+PASS M65 active wrappers, sample/age, generation, masked bypass, ABI return, backpressure and write error
+PASS M67 state: node PM/TIM, bounded queues, invalid/unstable, backpressure, SYN lifecycle
+PASS M67 state: node PM/TIM, bounded queues, invalid/unstable, backpressure, SYN lifecycle
+PASS M72 callback compare/install/readback, unexpected slot unchanged, EB match and expiry
+PASS M72 callback compare/install/readback, unexpected slot unchanged, EB match and expiry
