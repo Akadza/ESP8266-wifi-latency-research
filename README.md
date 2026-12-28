@@ -39,6 +39,8 @@ The bulk of later HTTP requests finished within tens of milliseconds. Added diag
 
 ![Final M79 ordered latency timeline](figures/m79-run-timeline.svg)
 
+For the precise modified SDK function, instruction offsets, binary patch verification and source excerpts, see [Low-level changes: code and machine-instruction walkthrough](docs/low-level-changes.md).
+
 ## Read the study
 
 | Resource | Purpose |
